@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JamRang '26 - Classified Organigram</title>
+    <style>
+        /* Horror Color Palette */
+        :root {
+            --primary: #991b1b; /* Blood red */
+            --primary-light: #2a0808; /* Deep dark red / Shadow */
+            --dark: #000000; /* Pitch black */
+            --text-main: #d1d5db; /* Pale grey / bone white */
+            --text-muted: #7f1d1d; /* Faded red */
+            --bg-body: #050505; /* Void black */
+            --bg-card: #111111; /* Dark shadow box */
+            --border: #450a0a; /* Crusted dark red */
+        }
+
+        body {
+            /* Typewriter/Archival font for creepy vibes */
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        
+
+	/* The New Background Code */
+   	 background-color: var(--bg-body);
+    	background-image: url('data:image/jpeg;base64,');
+    	background-size: cover;
+    	background-position: center;
+    	background-attachment: fixed;
+    	background-blend-mode: multiply; /* Blends the image with the void black background */
+}
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+            border-bottom: 1px dashed var(--primary);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            font-size: 32px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(153, 27, 27, 0.5); /* Eerie glow */
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Two-Column Layout for Desktop */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 900px) {
+            .layout-grid {
+                grid-template-columns: 350px 1fr;
+                align-items: start;
+            }
+        }
+
+        /* Left-to-Right Directory Tree */
+        .tree-container {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: inset 0 0 20px #000000;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .tree ul {
+            list-style: none;
+            padding-left: 24px;
+            position: relative;
+            margin: 0;
+        }
+
+        .tree > ul {
+            padding-left: 0;
+        }
+
+        .tree li {
+            position: relative;
+            margin: 8px 0;
+        }
+
+        /* Connecting vertical line - Dark Red */
+        .tree ul::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            border-left: 2px solid var(--border);
+        }
+        .tree > ul::before { display: none; }
+
+        /* Connecting horizontal line - Dark Red */
+        .tree li::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -24px;
+            width: 20px;
+            border-top: 2px solid var(--border);
+        }
+        .tree > ul > li::before { display: none; }
+
+        .tree li:last-child::before {
+            background: var(--bg-card);
+            height: auto;
+            bottom: 0;
+            border-left: 2px solid var(--bg-card);
+            left: -26px;
+        }
+
+        .tree a {
+            display: inline-block;
+            padding: 10px 16px;
+            background: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 1;
+            width: 85%;
+            box-sizing: border-box;
+            letter-spacing: 0.5px;
+        }
+
+        .tree a:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: white;
+            transform: translateX(4px);
+            box-shadow: -4px 0 0 var(--primary);
+        }
+
+        .tree a.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 15px rgba(153, 27, 27, 0.6);
+            transform: translateX(4px);
+        }
+
+        .root-node {
+            font-weight: 700 !important;
+            background: var(--primary-light) !important;
+            color: var(--primary) !important;
+            border-color: var(--primary) !important;
+            text-transform: uppercase;
+        }
+
+        /* Sticky Right Panel */
+        .kra-wrapper {
+            position: sticky;
+            top: 20px;
+        }
+
+        #kra-panel {
+            background: var(--bg-card);
+            border-radius: 4px;
+            padding: 30px;
+            box-shadow: 0 10px 30px #000000;
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+            display: none;
+        }
+
+        #kra-panel.visible {
+            display: block;
+            animation: flickerIn 0.4s ease-out;
+        }
+
+        /* Creepy flicker animation on load */
+        @keyframes flickerIn {
+            0% { opacity: 0; }
+            20% { opacity: 0.8; }
+            40% { opacity: 0.2; }
+            60% { opacity: 1; }
+            80% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        #kra-title {
+            color: var(--primary);
+            margin: 0 0 15px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 22px;
+            text-transform: uppercase;
+        }
+
+        #kra-badge {
+            font-size: 12px;
+            background: var(--dark);
+            color: var(--primary);
+            padding: 4px 12px;
+            border: 1px solid var(--primary);
+            border-radius: 0px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        #kra-list {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        #kra-list li {
+            margin-bottom: 12px;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        #kra-list li::marker {
+            color: var(--primary);
+            content: "💀  "; /* Replaced standard bullets with skulls */
+        }
+
+        .instruction {
+            background: var(--dark);
+            color: var(--primary);
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px dashed var(--primary);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>JamRang '26: The October Ritual</h1>
+        <p class="subtitle">Classified Hierarchy & Mandatory Sacrifices (KRAs)</p>
+    </div>
+
+    <div class="layout-grid">
+        <!-- Left Column: The Tree -->
+        <div class="tree-container">
+            <div class="tree">
+                <ul>
+                    <li>
+                        <a onclick="showKRA('Core Committee', 'Leadership')" class="root-node" id="node-Core Committee">Core Committee</a>
+                        <ul>
+                            <li>
+                                <a onclick="showKRA('Sponsorships', 'Main Head')" id="node-Sponsorships">Sponsorships: Neermay Sawant, Aaryan Rai</a>
+                                <ul>
+                                    <li><a onclick="showKRA('Local Sponsorships', 'Sub-Head')" id="node-Local Sponsorships">Local Sponsorships: Yuvraj Dalvi</a></li>
+                                    <li><a onclick="showKRA('Brand Sponsorships', 'Sub-Head')" id="node-Brand Sponsorships">Brand Sponsorships: Dishank Hadke</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a onclick="showKRA('Marketing', 'Main Head')" id="node-Marketing">Marketing: Pranav Bagul</a>
+                                <ul>
+                                    <li><a onclick="showKRA('Digital Marketing', 'Sub-Head')" id="node-Digital Marketing">Digital Marketing: Mohammed Abubakar</a></li>
+                                    <li><a onclick="showKRA('Physical Marketing', 'Sub-Head')" id="node-Physical Marketing">Physical Marketing: Bhargavaram Krishnapur</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a onclick="showKRA('Operations', 'Main Head')" id="node-Operations">Operations: Neermay Sawant</a>
+                                <ul>
+                                    <li><a onclick="showKRA('Logistics', 'Sub-Head')" id="node-Logistics">Logistics</a></li>
+                                    <li><a onclick="showKRA('Hospitality', 'Sub-Head')" id="node-Hospitality">Hospitality</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a onclick="showKRA('Finance', 'Main Head')" id="node-Finance">Finance: Ayush Choudhury</a>
+                                <ul>
+                                    <li><a onclick="showKRA('Budgeting & Accounts', 'Sub-Head')" id="node-Budgeting & Accounts">Budgeting & Accounts: Aayush Patil</a></li>
+                                    <li><a onclick="showKRA('Revenue & Ticketing', 'Sub-Head')" id="node-Revenue & Ticketing">Revenue & Ticketing: Adarsh Narhare</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a onclick="showKRA('Events', 'Main Head')" id="node-Events">Events: Kunj Mistry</a>
+                                <ul>
+                                    <li><a onclick="showKRA('Competitions & Judging', 'Sub-Head')" id="node-Competitions & Judging">Competitions & Judging: Rudra Patel</a></li>
+                                    <li><a onclick="showKRA('Showcases & Informals', 'Sub-Head')" id="node-Showcases & Informals">Showcases & Informals: Adavay Verma</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a onclick="showKRA('Artist + Guest', 'Main Head')" id="node-Artist + Guest">Artist + Guest: Tripti Mishra</a>
+                                <ul>
+                                    <li><a onclick="showKRA('Artist Liaison & Riders', 'Sub-Head')" id="node-Artist Liaison & Riders">Artist Liaison & Riders: Roominesh Parate</a></li>
+                                    <li><a onclick="showKRA('VIP & Guest Protocol', 'Sub-Head')" id="node-VIP & Guest Protocol">VIP & Guest Protocol: Khushi Yadav</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a onclick="showKRA('Spare Head', 'Main Head')" id="node-Spare Head" style="border-style: dashed; color: #450a0a;">Dark Horses</a>
+                                <ul>
+                                    <li><a onclick="showKRA('Security (TBD)', 'Sub-Head')" id="node-Security (TBD)" style="border-style: dashed; color: #450a0a;">TBD: Security</a></li>
+                                    <li><a onclick="showKRA('Crisis Mgmt (TBD)', 'Sub-Head')" id="node-Crisis Mgmt (TBD)" style="border-style: dashed; color: #450a0a;">TBD: Crisis Management</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Column: The KRAs -->
+        <div class="kra-wrapper">
+            <div id="instruction-box" class="instruction">
+                🩸 Select a role from the shadows to reveal their dark burdens.
+            </div>
+
+            <div id="kra-panel">
+                <h2 id="kra-title">Role Title <span id="kra-badge">Level</span></h2>
+                <ul id="kra-list">
+                    <!-- Items injected via JS -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database of KRAs (Content remains unchanged)
+        const kraData = {
+            "Core Committee": [
+                "Oversee the grand vision and theme of JamRang.",
+                "Ensure cross-departmental communication and resolve high-level conflicts.",
+                "Act as the final approving authority for major budget allocations and artist lock-ins."
+            ],
+            "Sponsorships": [
+                "Oversee both local and corporate sponsorship efforts.",
+                "Ensure total incoming revenue targets are met to support the fest budget.",
+                "Manage relationships with key benefactors and partners."
+            ],
+            "Local Sponsorships": [
+                "Identify and secure partnerships with local businesses, vendors, and eateries around the campus.",
+                "Negotiate in-kind sponsorships (e.g., free meals for volunteers, printing discounts) to offset operational costs.",
+                "Ensure all local sponsor banners and promotional promises are fulfilled during the fest days."
+            ],
+            "Brand Sponsorships": [
+                "Build a professional pitch deck and secure funding from corporate entities, tech companies, and larger brands.",
+                "Analyze brand alignment to ensure sponsors match the student demographic and fest theme.",
+                "Draft and execute Memorandums of Understanding (MoUs) detailing exact deliverables for both parties."
+            ],
+            "Marketing": [
+                "Oversee all internal and external communication strategies.",
+                "Ensure cohesive branding across digital platforms and physical spaces.",
+                "Drive ticket sales and registration numbers through targeted campaigns."
+            ],
+            "Digital Marketing": [
+                "Plan and execute a social media calendar leading up to October, tracking engagement metrics to optimize reach.",
+                "Manage the official fest website or registration portals, ensuring high conversion rates.",
+                "Produce digital assets (teaser videos, countdown graphics) and coordinate online PR."
+            ],
+            "Physical Marketing": [
+                "Design and strategically deploy physical collateral (posters, banners, standees) across campus and at partner institutions.",
+                "Organize on-ground promotional drives, flash mobs, or teaser events to build word-of-mouth momentum.",
+                "Act as the liaison with campus ambassadors at other universities to drive external participation."
+            ],
+            "Operations": [
+                "Ensure the physical and logistical infrastructure of the fest runs smoothly.",
+                "Act as the bridge between campus administration and student organizers for physical requirements."
+            ],
+            "Logistics": [
+                "Map out all venue requirements and secure necessary campus permissions for stages, stalls, and electrical setups.",
+                "Manage vendor procurement for hardware (tents, chairs, barricades, sound/light equipment) and ensure timely setup and teardown.",
+                "Create a master event map and a crisis management protocol for power or equipment failures."
+            ],
+            "Hospitality": [
+                "Organize transportation, accommodation, and catering for visiting participants, outstation contingents, and the core volunteer team.",
+                "Manage the central registration desks and help-kiosks to ensure a seamless check-in experience.",
+                "Act as the primary point of contact for participant grievance resolution during the fest."
+            ],
+            "Finance": [
+                "Maintain complete transparency over all incoming funds and outgoing expenditures.",
+                "Enforce budget caps across all other departments."
+            ],
+            "Budgeting & Accounts": [
+                "Track and allocate the seed money disbursements month by month (July through October) without exceeding department caps.",
+                "Audit all vendor quotations and maintain a strict ledger of invoices, receipts, and pending payouts.",
+                "Produce a final financial report post-event, analyzing projected versus actual expenditures."
+            ],
+            "Revenue & Ticketing": [
+                "Establish secure payment gateways for participant registrations and flagship event ticketing.",
+                "Manage the collection of stall fees from food and merchandise vendors operating on campus.",
+                "Reconcile daily cash flows during the fest to prevent leakage or mismanagement of funds."
+            ],
+            "Events": [
+                "Design the core schedule and timeline of all student-facing activities.",
+                "Ensure all events start and end on time, coordinating with Operations for stage handovers."
+            ],
+            "Competitions & Judging": [
+                "Draft airtight rulebooks, eligibility criteria, and scoring rubrics for all competitive events.",
+                "Identify, invite, and brief qualified judges, ensuring they have scoring sheets well in advance.",
+                "Manage participant bracketing, stage scheduling, and the accurate tabulation of results for prize distribution."
+            ],
+            "Showcases & Informals": [
+                "Curate non-competitive crowd-engagement activities (e.g., workshops, open mics, games) to maintain energy between main events.",
+                "Manage the scheduling and flow of filler performances or student showcases.",
+                "Ensure these events require minimal logistical overhead while maximizing participant enjoyment."
+            ],
+            "Artist + Guest": [
+                "Serve as the primary point of contact for all external VIPs, performers, and dignitaries.",
+                "Ensure all contractual obligations regarding hospitality and technical needs are met flawlessly."
+            ],
+            "Artist Liaison & Riders": [
+                "Negotiate performance contracts and clearly outline cancellation or delay clauses.",
+                "Fulfill all technical riders (specific sound setups, instruments) and hospitality riders (green room snacks) before the artist arrives.",
+                "Shadow the artist or band continuously from campus arrival to departure, acting as a buffer between the performers and the crowd."
+            ],
+            "VIP & Guest Protocol": [
+                "Send formal invitations to university leadership, key sponsors, alumni, and local dignitaries.",
+                "Coordinate reserved seating, VIP parking, and dedicated escorts for all high-profile guests.",
+                "Manage stage felicitations, ensuring mementos and bouquets are prepped and handed out seamlessly."
+            ],
+            "Spare Head": [
+                "Currently held in reserve. To be deployed based on the most pressing need as October approaches."
+            ],
+            "Security (TBD)": [
+                "Coordinate with campus security forces.",
+                "Manage entry/exit bottlenecks and crowd control during major artist performances.",
+                "Establish medical emergency protocols."
+            ],
+            "Crisis Mgmt (TBD)": [
+                "Act as a rapid-response unit for logistical failures (e.g., sudden weather changes, vendor dropouts).",
+                "Manage real-time communication during emergencies."
+            ]
+        };
+
+        function showKRA(roleName, level) {
+            // Hide instruction box on first click
+            document.getElementById('instruction-box').style.display = 'none';
+
+            // Remove active class from all links
+            const allLinks = document.querySelectorAll('.tree a');
+            allLinks.forEach(link => link.classList.remove('active'));
+
+            // Add active class to clicked link
+            const activeNode = document.getElementById('node-' + roleName);
+            if(activeNode) activeNode.classList.add('active');
+
+            // Update Panel Content
+            document.getElementById('kra-title').innerHTML = roleName + ' <span id="kra-badge">' + level + '</span>';
+
+            const listElement = document.getElementById('kra-list');
+            listElement.innerHTML = ''; // Clear previous items
+
+            const items = kraData[roleName] || ["KRAs for this role will be updated soon."];
+
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                listElement.appendChild(li);
+            });
+
+            // Show Panel with animation
+            const panel = document.getElementById('kra-panel');
+            panel.classList.remove('visible');
+            void panel.offsetWidth; // Trigger reflow to restart animation
+            panel.classList.add('visible');
+
+            // Smooth scroll for mobile users so they see the panel after clicking
+            if (window.innerWidth < 900) {
+                setTimeout(() => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 50);
+            }
+        }
+    </script>
+</body>
+</html>
